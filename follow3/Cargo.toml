@@ -1,0 +1,39 @@
+[package]
+name = "follow"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+alloy-primitives = "1.5.7"
+alloy-sol-types = "1.5.7"
+alloy-signer-local = "1.8.3"
+anyhow = "1.0.98"
+axum = "0.8"
+chrono = { version = "0.4.41", features = ["clock"] }
+dotenvy = "0.15.7"
+futures-util = "0.3.31"
+hex = "0.4"
+hmac = "0.12"
+jsonwebtoken = "9"
+rand = "0.8"
+sha2 = "0.10"
+sha3 = "0.10"
+base64 = "0.22"
+bs58 = "0.5"
+ed25519-dalek = "2"
+secp256k1 = { version = "0.31", features = ["recovery", "global-context"] }
+uuid = { version = "1", features = ["v4"] }
+polymarket_client_sdk_v2 = { git = "https://github.com/Polymarket/rs-clob-client-v2", branch = "main", features = ["clob"] }
+reqwest = { version = "0.12.28", default-features = false, features = ["json", "rustls-tls"] }
+rustls = { version = "0.23.37", features = ["ring"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.143"
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio-rustls", "mysql", "chrono", "json", "derive"] }
+tokio = { version = "1.47.1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-tungstenite = { version = "0.28.0", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+lettre = { version = "0.11.19", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls-tls", "pool", "hostname"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

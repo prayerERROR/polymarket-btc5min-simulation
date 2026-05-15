@@ -1,1 +1,21 @@
-/target
+**/.DS_Store
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+wallets.json
+*.pem
+*.key
+
+# Frontend
+limebot/node_modules/
+limebot/dist/
+
+# Rust
+follow3/target/
+target/
+
+# Logs and runtime files
+*.log
+*.pid
